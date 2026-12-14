@@ -8,6 +8,7 @@ interface Opts {
     tema: string
     skjema: string
     tittel: string
+    kanal?: string
     journalforendeEnhet?: string
 }
 
@@ -37,7 +38,7 @@ function opprettJournalpostPayload(opts: Opts): JournalpostRequest {
         eksternReferanseId: uuid(),
         tema: opts.tema,
         tittel: opts.tittel,
-        kanal: 'SKAN_IM',
+        kanal: opts.kanal ?? 'SKAN_IM',
         journalpostType: 'INNGAAENDE',
         journalfoerendeEnhet: opts.journalforendeEnhet,
         bruker: {

@@ -1,3 +1,9 @@
+export const Kanaler = [
+    { value: 'SKAN_IM', label: 'Skannet papir (Iron Mountain)' },
+    { value: 'NAV_NO', label: 'nav.no (innlogget)' },
+    { value: 'NAV_NO_UINNLOGGET', label: 'nav.no (uinnlogget)' },
+]
+
 export const TemaSkjema = [
     {
         value: 'SYK',
@@ -26,6 +32,22 @@ export const TemaSkjema = [
             {
                 brevkode: 'NAV 08-07.04D',
                 tittel: 'Sykmelding D',
+            },
+            {
+                brevkode: 'NAVp 08-07.04L',
+                tittel: 'Vurdering av arbeidsmulighet / Sykmelding',
+            },
+            {
+                brevkode: 'NAVp 08-07.04P',
+                tittel: 'Vurdering av arbeidsmulighet / Sykmelding ved 7 uker',
+            },
+            {
+                brevkode: 'NAVp 08-07.04Q',
+                tittel: 'Vurdering av arbeidsmulighet / Sykmelding ved 17 uker',
+            },
+            {
+                brevkode: 'NAVp 08-07.04R',
+                tittel: 'Vurdering av arbeidsmulighet / Sykmelding ved 39 uker',
             },
             {
                 brevkode: 'NAV 08-07.05',

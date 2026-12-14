@@ -3,11 +3,12 @@ import { useState } from 'react'
 
 import { FellesInputChildrenProps } from '../commoninput/CommonInput'
 
-import { TemaSkjema } from './Temaskjema'
+import { Kanaler, TemaSkjema } from './Temaskjema'
 
 export const Papirdokument = (p: FellesInputChildrenProps) => {
     const [tema, setTema] = useState<string>('SYK')
     const [brevkode, setBrevkode] = useState<string>('NAV 08-07.04D')
+    const [kanal, setKanal] = useState<string>('SKAN_IM')
     const [journalforendeEnhet, setJournalforendeEnhet] = useState<
         string | undefined
     >(undefined)
@@ -38,6 +39,19 @@ export const Papirdokument = (p: FellesInputChildrenProps) => {
                         value={s.brevkode}
                         key={s.brevkode}
                     >{`${s.brevkode} - ${s.tittel}`}</option>
+                ))}
+            </Select>
+
+            <Select
+                label="Innsendingskanal"
+                value={kanal}
+                onChange={(w) => setKanal(w.target.value)}
+            >
+                {Kanaler.map((k) => (
+                    <option
+                        value={k.value}
+                        key={k.value}
+                    >{`${k.value} - ${k.label}`}</option>
                 ))}
             </Select>
 
@@ -76,6 +90,7 @@ export const Papirdokument = (p: FellesInputChildrenProps) => {
                         tema: tema,
                         skjema: brevkode,
                         tittel: tittel,
+                        kanal: kanal,
                         journalforendeEnhet: journalforendeEnhet,
                     }
                     const res = await fetch('/api/papirdokument/opprett', {
@@ -103,5 +118,6 @@ export interface PapirDokumentRequest {
     tema: string
     skjema: string
     tittel: string
+    kanal: string
     journalforendeEnhet?: string
 }
